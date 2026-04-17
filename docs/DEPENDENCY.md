@@ -42,7 +42,7 @@ The chart itself is not tightly pinned to one local Helm binary version, but CI 
 
 The e2e runner fetches the upstream Percona CRD bundle directly from GitHub every time it runs. Make sure the workstation can reach `https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/main/deploy/crd.yaml` before you run `make test-e2e`.
 
-The smoke suite skips `pxc.percona.com` kinds in `kubeconform`, because the public CRD catalogs used by `kubeconform` do not publish schemas for Percona custom resources.
+The smoke suite skips `pxc.percona.com` kinds in `kubeconform`, because the public CRD catalogs used by `kubeconform` can lag behind the upstream Percona schemas and should not be treated as authoritative validation for Percona custom resources.
 
 ## Verification Commands
 

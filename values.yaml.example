@@ -128,10 +128,6 @@ perconaXtraDBClusters:
         schedule:
         - name: daily-backup
           schedule: 0 0 * * *
-          retention:
-            type: count
-            count: 5
-            deleteFromStorage: true
           storageName: fs-pvc
 perconaXtraDBClusterBackups:
   backup1:

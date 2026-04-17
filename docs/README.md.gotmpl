@@ -118,7 +118,8 @@ The `e2e` layer is intentionally kept out of GitLab CI and is expected to be run
 
 - Install the upstream Percona CRDs before using the chart in a real cluster.
 - Reconciliation requires the Percona operator/controller; this chart only renders CRs.
-- The `kubeconform` smoke scenario skips `pxc.percona.com` kinds because the default public schema catalogs do not publish Percona CRD schemas. Real API validation is covered by the e2e runner after it applies the upstream CRDs from `https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/main/deploy/crd.yaml`.
+- Public `kubeconform` schema catalogs for `pxc.percona.com` can lag behind the upstream Percona CRD bundle. The example values intentionally avoid known catalog-incompatible fields such as `spec.backup.schedule[].retention`.
+- The `kubeconform` smoke scenario still skips `pxc.percona.com` kinds by default because the public catalog should not be treated as the source of truth for Percona CR validation. Real API validation is covered by the e2e runner after it applies the upstream CRDs from `https://raw.githubusercontent.com/percona/percona-xtradb-cluster-operator/main/deploy/crd.yaml`.
 
 ## Repository Layout
 

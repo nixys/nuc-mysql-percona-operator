@@ -7,7 +7,7 @@ This chart uses three complementary automated test layers:
 - `tests/smokes/` for smoke scenarios that exercise full render flows
 
 GitLab CI runs linting, unit tests, smoke tests, backward compatibility rendering, and full example rendering. The e2e layer is kept local because it requires Docker, kind, and outbound network access.
-The smoke suite skips `PerconaXtraDBCluster`, `PerconaXtraDBClusterBackup`, and `PerconaXtraDBClusterRestore` in `kubeconform` because the selected public schema catalog does not publish `pxc.percona.com` schemas.
+The smoke suite skips `PerconaXtraDBCluster`, `PerconaXtraDBClusterBackup`, and `PerconaXtraDBClusterRestore` in `kubeconform` because public schema catalogs for `pxc.percona.com` can lag behind the upstream Percona CRD bundle and should not be treated as authoritative validation.
 
 ## Unit Tests
 
@@ -202,7 +202,7 @@ tests/smokes/
    Renders `values.yaml.example` and verifies that all supported resource kinds are produced from the example configuration.
 
 6. `example-kubeconform`
-   Renders `values.yaml.example` and runs `kubeconform` with the same default catalog as CI, while skipping `pxc.percona.com` kinds that are not published by that catalog.
+   Renders `values.yaml.example` and runs `kubeconform` with the same default catalog as CI, while skipping `pxc.percona.com` kinds because those public schemas may be incomplete or stale relative to the upstream Percona CRD bundle.
 
 ## Prerequisites
 
