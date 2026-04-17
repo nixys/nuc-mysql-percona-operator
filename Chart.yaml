@@ -3,7 +3,7 @@ apiVersion: v2
 name: nuc-mysql-percona-operator
 description: Helm chart for Percona XtraDB Cluster Operator custom resources
 type: application
-version: 1.0.0-rc1
+version: 1.0.0
 appVersion: "v1.20.0"
 icon: https://registry.nixys.ru/logo.png
 home: https://git.nixys.ru/apps/nuc-subcharts/nuc-mysql-percona-operator
@@ -23,7 +23,7 @@ maintainers:
     email: v.vorobyov@nixys.ru
 annotations:
   artifacthub.io/category: database
-  artifacthub.io/prerelease: "true"
+  artifacthub.io/prerelease: "false"
   artifacthub.io/license: Apache License 2.0
   artifacthub.io/links: |
     - name: Home
@@ -31,15 +31,13 @@ annotations:
     - name: Source
       url: https://git.nixys.ru/apps/nuc-subcharts/nuc-mysql-percona-operator
     - name: Upstream Percona Operator
-      url: https://github.com/percona/percona-xtradb-cluster-operator
-    - name: Upstream CRD
-      url: https://github.com/percona/percona-xtradb-cluster-operator/blob/main/deploy/crd.yaml
+      url: https://github.com/nixys/nuc-mysql-percona-operator
   artifacthub.io/changes: |
     - Initial chart generation for Percona XtraDB Cluster Operator resources
     - Add docs, unit tests, smoke tests, and local e2e coverage
   artifacthub.io/recommendations: |
     - url: https://nixys.io
-    - url: https://git.nixys.ru/apps/nuc-subcharts/nuc-mysql-percona-operator
+    - url: https://github.com/nixys/nuc-mysql-percona-operator
     - url: https://github.com/percona/percona-xtradb-cluster-operator
   artifacthub.io/signKey: |
     fingerprint: 332FCD67C8B83C68B5AE67884856BB650E18E5427465417E1BC62ED1C417F3BE

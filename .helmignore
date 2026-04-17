@@ -15,3 +15,4 @@ tmp
 values.docs.yaml
 values.yaml.example
 *.tgz
+.codex
