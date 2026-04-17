@@ -1,0 +1,103 @@
+suite: example resources
+templates:
+  - templates/perconaxtradbcluster.yaml
+  - templates/perconaxtradbclusterbackup.yaml
+  - templates/perconaxtradbclusterrestore.yaml
+release:
+  name: unit-test
+  namespace: unit-namespace
+
+tests:
+  - it: renders the expected document count per template
+    values:
+      - ../../values.yaml.example
+    asserts:
+      - hasDocuments:
+          count: 1
+        template: templates/perconaxtradbcluster.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/perconaxtradbclusterbackup.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/perconaxtradbclusterrestore.yaml
+
+  - it: renders the expected example manifests
+    values:
+      - ../../values.yaml.example
+    asserts:
+      - containsDocument:
+          kind: PerconaXtraDBCluster
+          apiVersion: pxc.percona.com/v1
+          name: cluster1
+          namespace: databases
+          any: true
+        template: templates/perconaxtradbcluster.yaml
+      - containsDocument:
+          kind: PerconaXtraDBClusterBackup
+          apiVersion: pxc.percona.com/v1
+          name: backup1
+          namespace: databases
+          any: true
+        template: templates/perconaxtradbclusterbackup.yaml
+      - containsDocument:
+          kind: PerconaXtraDBClusterRestore
+          apiVersion: pxc.percona.com/v1
+          name: restore1
+          namespace: databases
+          any: true
+        template: templates/perconaxtradbclusterrestore.yaml
+
+  - it: renders the cluster example
+    values:
+      - ../../values.yaml.example
+    template: templates/perconaxtradbcluster.yaml
+    documentSelector:
+      path: metadata.name
+      value: cluster1
+    asserts:
+      - isKind:
+          of: PerconaXtraDBCluster
+      - equal:
+          path: metadata.namespace
+          value: databases
+      - equal:
+          path: spec.pxc.size
+          value: 3
+      - equal:
+          path: spec.backup.schedule[0].storageName
+          value: fs-pvc
+
+  - it: renders the backup example
+    values:
+      - ../../values.yaml.example
+    template: templates/perconaxtradbclusterbackup.yaml
+    documentSelector:
+      path: metadata.name
+      value: backup1
+    asserts:
+      - isKind:
+          of: PerconaXtraDBClusterBackup
+      - equal:
+          path: spec.pxcCluster
+          value: cluster1
+      - equal:
+          path: spec.storageName
+          value: fs-pvc
+
+  - it: renders the restore example
+    values:
+      - ../../values.yaml.example
+    template: templates/perconaxtradbclusterrestore.yaml
+    documentSelector:
+      path: metadata.name
+      value: restore1
+    asserts:
+      - isKind:
+          of: PerconaXtraDBClusterRestore
+      - equal:
+          path: spec.pxcCluster
+          value: cluster1
+      - equal:
+          path: spec.backupName
+          value: backup1

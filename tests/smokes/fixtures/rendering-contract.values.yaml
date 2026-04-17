@@ -1,0 +1,41 @@
+enabled: true
+global: {}
+
+nameOverride: pxc-platform
+
+commonLabels:
+  platform: percona
+  component: shared
+  tier: common
+
+commonAnnotations:
+  team: databases
+  note: common
+
+apiVersions:
+  perconaXtraDBClusterBackup: example.net/v1beta1
+
+perconaXtraDBClusters:
+  example-cluster:
+    apiVersion: example.net/v1alpha1
+    finalizers:
+      - percona.com/delete-pxc-pods-in-order
+    labels:
+      component: cluster
+      tier: primary
+    annotations:
+      note: production
+    spec:
+      crVersion: 1.20.0
+      pxc:
+        size: 3
+
+perconaXtraDBClusterBackups:
+  example-backup:
+    labels:
+      component: backup
+    annotations:
+      note: on-demand
+    spec:
+      pxcCluster: example-cluster
+      storageName: fs-pvc

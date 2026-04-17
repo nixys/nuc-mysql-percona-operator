@@ -1,0 +1,93 @@
+suite: rendering contract
+templates:
+  - templates/perconaxtradbcluster.yaml
+  - templates/perconaxtradbclusterbackup.yaml
+release:
+  name: unit-test
+  namespace: unit-namespace
+
+tests:
+  - it: renders no PerconaXtraDBCluster documents by default
+    template: templates/perconaxtradbcluster.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: renders no PerconaXtraDBClusterBackup documents by default
+    template: templates/perconaxtradbclusterbackup.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+
+  - it: applies helper defaults and overrides for cluster resources
+    values:
+      - values/rendering_contract.values.yaml
+    template: templates/perconaxtradbcluster.yaml
+    documentSelector:
+      path: metadata.name
+      value: example-cluster
+    asserts:
+      - isKind:
+          of: PerconaXtraDBCluster
+      - equal:
+          path: apiVersion
+          value: example.net/v1alpha1
+      - equal:
+          path: metadata.namespace
+          value: unit-namespace
+      - equal:
+          path: metadata.finalizers[0]
+          value: percona.com/delete-pxc-pods-in-order
+      - equal:
+          path: metadata.labels["app.kubernetes.io/name"]
+          value: pxc-platform
+      - equal:
+          path: metadata.labels.platform
+          value: percona
+      - equal:
+          path: metadata.labels.component
+          value: cluster
+      - equal:
+          path: metadata.labels.tier
+          value: primary
+      - equal:
+          path: metadata.annotations.team
+          value: databases
+      - equal:
+          path: metadata.annotations.note
+          value: production
+      - equal:
+          path: spec.pxc.size
+          value: 3
+
+  - it: renders namespaced backup resources with configured apiVersion
+    values:
+      - values/rendering_contract.values.yaml
+    template: templates/perconaxtradbclusterbackup.yaml
+    documentSelector:
+      path: metadata.name
+      value: example-backup
+    asserts:
+      - isKind:
+          of: PerconaXtraDBClusterBackup
+      - equal:
+          path: apiVersion
+          value: example.net/v1beta1
+      - equal:
+          path: metadata.namespace
+          value: unit-namespace
+      - equal:
+          path: metadata.labels["app.kubernetes.io/name"]
+          value: pxc-platform
+      - equal:
+          path: metadata.labels.component
+          value: backup
+      - equal:
+          path: metadata.annotations.team
+          value: databases
+      - equal:
+          path: metadata.annotations.note
+          value: on-demand
+      - equal:
+          path: spec.pxcCluster
+          value: example-cluster

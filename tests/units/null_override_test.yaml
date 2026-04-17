@@ -1,0 +1,39 @@
+suite: null override contract
+templates:
+  - templates/perconaxtradbcluster.yaml
+  - templates/perconaxtradbclusterbackup.yaml
+  - templates/perconaxtradbclusterrestore.yaml
+release:
+  name: unit-test
+  namespace: unit-namespace
+
+tests:
+  - it: suppresses a default cluster resource when the override file sets it to null
+    values:
+      - ../../values.yaml.example
+      - values/null_override.values.yaml
+    asserts:
+      - hasDocuments:
+          count: 0
+        template: templates/perconaxtradbcluster.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/perconaxtradbclusterbackup.yaml
+      - hasDocuments:
+          count: 1
+        template: templates/perconaxtradbclusterrestore.yaml
+
+  - it: keeps unaffected resources after null override
+    values:
+      - ../../values.yaml.example
+      - values/null_override.values.yaml
+    template: templates/perconaxtradbclusterrestore.yaml
+    documentSelector:
+      path: metadata.name
+      value: restore1
+    asserts:
+      - isKind:
+          of: PerconaXtraDBClusterRestore
+      - equal:
+          path: spec.backupName
+          value: backup1
